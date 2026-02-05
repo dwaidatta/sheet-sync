@@ -30,3 +30,9 @@ Date        Text                              Link            Status
 - Open `api/fetch.js`
 - Find `const PUBLISHED_URL = "";` and place the link inside the quotes `" "`
 - Open `index.html` and see your data! (Note: `index.html` needs formatting as per the data your Google Sheet has)
+
+---
+
+## Workflow Diagram
+
+![Workflow Image](image2.png)
