@@ -1,0 +1,47 @@
+<!-- This HTML page is a DEMO to show how the data can be shown in the website. Adjust to your needs -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEMO PAGE</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>DEMO</h1>
+      <div id="data"></div>
+    </div>
+
+    <script type="module">
+      import {CSV_to_JSON} from './api/fetch.js';
+
+      async function loadData() {
+        try {
+          const result = await CSV_to_JSON();
+
+          const published = result.data.filter(item => item.Status === 'Published');
+
+          renderData(published);
+        } catch (err) {
+          document.getElementById('data').innerHTML = '<p style="color:red;">Failed to load data.</p>'
+        }
+      }
+
+      function renderData(published) {
+        const container = document.getElementById('data');
+
+        if (published.length === 0) {
+          container.innerHTML = '<p>No published data.</p>';
+          return;
+        }
+
+        const html =  published.map(published_row => `${published_row.Date} ===== ${published_row.Text} ===== ${published_row.Link}`).join('<br>');
+
+        container.innerHTML = html;
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>
